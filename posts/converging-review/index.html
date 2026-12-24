@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My AI plan reviewer said “ready” twice. Then it found three more mistakes, all serious | nomagic.dev</title><meta name="description" content="Why I check big plans before Claude writes the code, what this saves, what it costs, and how to try it on your own plan."><link rel="canonical" href="https://nomagic.dev/posts/converging-review/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="nomagic.dev" href="/rss.xml"><link rel="sitemap" href="/sitemap-index.xml"><meta property="og:site_name" content="nomagic.dev"><meta property="og:type" content="article"><meta property="og:title" content="My AI plan reviewer said “ready” twice. Then it found three more mistakes, all serious"><meta property="og:description" content="Why I check big plans before Claude writes the code, what this saves, what it costs, and how to try it on your own plan."><meta property="og:url" content="https://nomagic.dev/posts/converging-review/"><meta property="og:image" content="https://nomagic.dev/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="nomagic.dev. There is no magic in programming"><meta name="twitter:card" content="summary_large_image"><style>@font-face{font-family:Overpass-ab04df1488107dbe;src:url("/_astro/fonts/8f8b2f4f563862d5.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;}@font-face{font-family:Overpass-ab04df1488107dbe;src:url("/_astro/fonts/cd4856a9202fcf53.woff2") format("woff2");font-display:swap;font-weight:100 900;font-style:italic;}@font-face{font-family:"Overpass-ab04df1488107dbe fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 500;font-style:normal;size-adjust:100.7176%;ascent-override:87.6708%;descent-override:38.0271%;line-gap-override:0%;}:root{--font-text:Overpass-ab04df1488107dbe,"Overpass-ab04df1488107dbe fallback: Arial",system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/8f8b2f4f563862d5.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Overpass Mono-3424440b5df7e8a7";src:url("/_astro/fonts/ecfb2604d4b4a177.woff2") format("woff2");font-display:swap;font-weight:300 700;font-style:normal;}@font-face{font-family:"Overpass Mono-3424440b5df7e8a7 fallback: Courier New";src:local("Courier New");font-display:swap;font-weight:300 500;font-style:normal;size-adjust:102.65%;ascent-override:86.0205%;descent-override:37.3113%;}:root{--font-code:"Overpass Mono-3424440b5df7e8a7","Overpass Mono-3424440b5df7e8a7 fallback: Courier New",ui-monospace,monospace;}</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"My AI plan reviewer said “ready” twice. Then it found three more mistakes, all serious","description":"Why I check big plans before Claude writes the code, what this saves, what it costs, and how to try it on your own plan.","datePublished":"2026-12-24","dateModified":"2026-12-24","author":{"@type":"Person","name":"cppmyjob","url":"https://github.com/cppmyjob"},"mainEntityOfPage":"https://nomagic.dev/posts/converging-review/"}</script><link rel="stylesheet" href="/_astro/Base.Dg54db1V.css"></head><body><a class="skip" href="#main">Skip to content</a><div class="sheet"><header class="row top"><a class="margin" href="/" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 100 100" class="logo" width="48" height="48"><path class="pencil" d="M76.8 62.8c.5.7-.5-.4.1.3 .4.4.8.7 1.1 1.2 .9 1.7 1.1 3.8 1.5 5.6 .3 1.6.6 3.2.9 4.7 .6 4.3 1.3 8.6 1.9 13 .3 2.2 1.3 6.9-.8 8.4-.9.6-2.1.5-3.2.6-2.2.1-4.5.3-6.7.4-4.3.3-8.5.8-12.7 1-4.3.2-8.6.2-12.9.3-6.9 0-13.8-.3-20.7-.6-1.9-.1-6.1 0-7.2-1.7-.3-.4-.4-.9-.5-1.3 0-.6.2-1.2.3-1.8 .3-1.5.6-3 .8-4.6 .7-3.6 1.5-7.3 2-11 .1-1 0-2 .2-3 .1-.9.5-1.8.7-2.6 .2-.8.3-1.7.5-2.5 0-.4.2-1 .2-1.4-.1-.2-.2-.4-.4-.6-.4-.4-2.8-.5-3.5-.6-2.9-.5-5.8-1-8.7-1.6-1.4-.3-2.8-.6-3-2.2-.1-.5.1-1 .1-1.5 0-.4 0-.9.2-1.3 .6-1.5 3.5-2 5-2.4 3.7-1 7.5-2 11.3-2.8 1-.3 4.7-.8 5.3-1.2 .2-.1.4-.4.6-.7 .2-.5.2-1.3.3-1.9 .3-1.1.5-2.3.9-3.5 1-3.6 2.5-7.1 4.4-10.3 .6-1 1.3-2 2-3 .3-.5 1.1-1.2 1.3-1.8 .2-.7-.7-4.9-.9-5.9-1-5.4-2.3-10.6-4.2-15.8-.3-.9-.6-1.8-1-2.7-.6-1.6-1.5-3.7.8-4.6 2.1-.9 4.7 2.2 6.1 3.5 3.1 3.2 5.8 6.7 7.9 10.6 .7 1.2 1.3 2.4 1.9 3.7 .4.9.7 1.8 1.2 2.5 0 0 .1 0 .1 0 .5-.4.8-1 1.2-1.6 .9-1.2 1.8-2.6 2.7-3.9 2.5-3.8 4.9-7.7 7.3-11.6 .4-.7.8-1.4 1.3-2.2 .8-1.4 1.8-3.2 3.9-2.3 2.3 1 1.9 5.5 1.8 7.6-.3 5.5-1.2 11.1-2.8 16.3-.5 1.6-1.1 3.2-1.7 4.7-.2.5-.8 1.3-.7 1.9 .2.4.9 1.1 1.1 1.5 .7.9 1.3 1.8 1.9 2.7 1.8 2.8 3.3 5.8 4.4 9 .4 1.2.8 2.4 1.1 3.6 .1.6.1 1.3.4 1.9 .1.2.2.3.3.5 .6.5 2.6.4 3.4.5 2.5.2 6.9.3 9.1 1.5 2.6 1.3 2.2 3.8.1 5.3-.8.6-1.7 1.1-2.6 1.5-1 .4-1.9.8-2.8 1.1-.9.3-1.9.5-2.6 1.1zM38.8 13.6c.3 1.8.9 3.5 1.3 5.3 .7 2.9 1.2 5.9 1.8 8.9 .3 1.5 1.2 4.7.7 6.1-.2.8-.9 1.3-1.4 1.9-.6.7-1.1 1.5-1.6 2.3-2 2.9-3.5 6.1-4.6 9.5-.2.7-1.3 4.2-1 4.8 .1.2.2.2.5.3 .5.2 2.6-.3 3.2-.4 3.8-.5 7.7-.9 11.5-.9 4.5-.1 8.9-.1 13.4 0 .8.1 3.3.3 3.9.2 .2-.1.3-.1.5-.3 .4-.6-.8-4-1.1-4.8-1-3-2.5-5.9-4.4-8.5-.9-1.3-3.1-3.5-3.4-5-.1-.5 0-.9.1-1.4 .2-.5.5-.9.8-1.4 .4-1 .8-1.9 1.2-2.9 1.4-3.6 2.3-7.3 2.9-11 .1-.9.6-3.8.5-4.5 0 0-.2 0-.2 0-1.3 1.8-2.4 3.8-3.6 5.7-2.2 3.3-4.4 6.6-6.7 9.8-1.2 1.6-3 4.7-5.4 3.2-.4-.3-.7-.6-.9-1-.2-.5-.3-1-.4-1.4-.3-1-.7-2-1.1-3-1.3-3.2-2.8-6.3-4.7-9.2-.6-.8-1.1-1.7-1.8-2.3zM56.4 40.2c1.4-.2 2.8.3 3.3 1.8 .1.4.1.7.2 1.1 0 .4.2.8.2 1.3 0 1.2-.8 2.3-2 2.7-1.3.3-2.6-.3-3.1-1.5-.2-.4-.3-.9-.4-1.3-.1-.4-.2-.7-.3-1-.2-1.5.7-2.6 2.1-3.1zM42.8 41.4c1.4-.2 2.8.3 3.3 1.8 .1.4.1.7.2 1.1 .1.3.2.7.3 1.1 .1 1.3-.8 2.5-2 2.8-1.3.4-2.6-.3-3.2-1.5-.1-.3-.2-.7-.3-1.1-.1-.3-.3-.7-.3-1-.3-1.5.6-2.7 2-3.2zM15.9 61.4c5.2 1.3 11.4 1.7 16.7 2 6.5.3 12.9.2 19.3-.4 3.8-.3 7.6-.8 11.3-1.5 3.6-.7 7.2-1.7 10.8-2.7 1.4-.5 3.1-.8 4.4-1.6-1-.2-2.1-.3-3.1-.4-1.8-.1-3.5-.2-5.2-.3-1.6 0-3.1-.2-4.7-.3-8.5-.6-17.1-.6-25.6.4-1.7.2-3.7.3-5.3.7-1.3.3-1.6 1.7-2.9 2-1.5.3-2.1-1-3.4-1-.6 0-1.4.2-2 .4-2.1.4-4.2.9-6.3 1.5-.9.2-3 .6-3.8 1-.9.4.8-.4-.2.2zM73.4 63.6c-4 1.1-7.9 2-12 2.7-3.5.5-6.9.9-10.4 1.2-4.8.4-9.6.7-14.4.6-2.1-.1-4.1-.2-6.1-.3-.8 0-2.2-.3-2.9-.1-.2.1-.4.2-.6.5-.2.3-.6 2-.5 2.4 .3 1 1.9.7 2.7.8 2.8.1 5.6.2 8.4.3 4 0 7.9-.2 11.8-.2 5-.1 9.9-.1 14.9-.5 2.2-.3 4.5-.5 6.7-.8 .7-.1 2.4-.1 3-.4 .2-.1.4-.3.5-.5 .1-.4-.4-3.3-.3-4.2 0-.2.3-1.3.2-1.5-.2-.3-.7-.1-1 0zM75 77c-3.9.5-7.7 1-11.6 1.3-4.1.2-8.2.2-12.3.3-3.7 0-7.4.3-11.1.3-3.4.1-6.7 0-10.1-.1-.8 0-3.7-.3-4.3 0-.8.3-.9 2.1-1 3-.4 2.6-.9 5.3-1.4 8 0 .3-.5 2.8-.4 2.9 .1.4 2.5.4 3 .5 3.1.2 6.2.3 9.3.5 4.4.1 8.8.1 13.2.1 3.6 0 7.3 0 10.9-.2 2.8-.2 5.6-.5 8.4-.7 2.6-.3 5.2-.5 7.7-.7 .5 0 2.5-.1 2.7-.3 .3-.2-.1-3-.2-3.5-.4-2.9-.8-5.8-1.3-8.7-.2-1.2 0-2.6-1.5-2.7z" /><path class="red-pen" d="M93.5 49.2c1.2-.2 3.1-.6 3.7.9 .1.5.1 1-.2 1.5-.6.8-1.8 1.2-2.7 1.5-2.2.9-4.5 1.6-6.8 2.4-4.2 1.5-8.3 3.5-12.4 5.3-3.4 1.6-6.9 2.8-10.4 4.2-4.2 1.7-8.3 3.2-12.4 5-3.1 1.4-6 3-9 4.4-3.3 1.6-6.7 3-9.9 4.8-3.5 2-6.8 4.4-10.1 6.7-2.3 1.6-4.6 3.2-6.8 4.9-2.8 2.2-5.7 4.5-8.5 6.7-.4.3-.8.7-1.3 1.1-1.5 1.1-4.1.9-5-1-.8-1.4-.1-3.4 1.1-4.3 .7-.4 1.6-.7 2.3-1.1 3.1-1.7 5.9-3.7 8.9-5.7 2.3-1.5 4.7-2.9 7.1-4.4 3.8-2.4 7.5-5.1 11.5-7.4 3-1.7 6.3-3 9.4-4.5 2.9-1.5 5.8-3 8.8-4.4 4.1-1.9 8.3-3.7 12.4-5.6 3.7-1.7 7.4-3.2 11.2-4.8 2.9-1.2 5.8-2.6 8.8-3.6 3.4-1.2 6.8-2 10.3-2.6z" /></svg></a><div class="text"><a class="name" href="/">nomagic.dev</a><nav aria-label="Main"><a href="/about/">About</a><a href="/rss.xml">RSS</a><a href="https://github.com/cppmyjob">GitHub</a></nav></div></header><main id="main"><article class="row post"><header class="text"><h1>My AI plan reviewer said “ready” twice. Then it found three more mistakes, all serious</h1><p class="lead">Why I check big plans before Claude writes the code, what this saves, what it costs, and how to try it on your own plan.</p></header><aside class="margin"><dl><dt>Published</dt><dd><time datetime="2026-12-24">24 Dec 2026</time></dd><dt>Tested with</dt><dd>Claude Code, April to December 2026</dd></dl><nav aria-label="In this article"><ol><li><a href="#a-real-example">A real example</a></li><li><a href="#how-it-works">How it works</a></li><li><a href="#why-not-just-ask-claude-to-check-the-plan">Why not just ask Claude to check the plan?</a></li><li><a href="#why-one-round-isnt-enough">Why one round isn’t enough</a></li><li><a href="#what-it-saves">What it saves</a></li><li><a href="#what-it-costs">What it costs</a></li><li><a href="#what-it-doesnt-promise">What it doesn’t promise</a></li><li><a href="#how-to-try-it">How to try it</a></li><li><a href="#whats-next">What’s next</a></li></ol></nav></aside><div class="text prose"><p>At the beginning of 2026 I was writing complex skills for Claude Code. (A skill is a set of instructions for Claude, and a complex one consists of several files.) I kept running into the same problem: the files contradicted each other. I asked the agent to fix this, again and again, and it kept finding more and more new problems. There was no end to them.</p>
+<p>In the end I decided to make a separate skill for this. But just fixing things wasn’t enough: it had to keep going until there was nothing left to fix. At first it was one Markdown file with instructions. Then I turned it into a full skill with separate agents, and in June I put the first version on GitHub. It’s called <a href="https://github.com/cppmyjob/converging-review">converging-review</a>.</p>
+<p>Now it does a very important job for me: it checks plans. Claude writes my code, and before that it writes a plan. I work with <a href="https://openspec.dev">OpenSpec</a>, where a plan is also several files, and they have the same problem. Very often the skill finds something serious that I didn’t notice at first. While there’s no code yet, fixing it takes a few lines of text. But if nobody notices the mistake, Claude carries it into the code and into the tests. The tests are green, and it doesn’t work.</p>
+<p>From my experience: after 88 runs on real plans, not once did the first check come up empty. In 62 cases it found a mistake that the skill considers serious: if you did everything by the original plan, it wouldn’t work. (The skill keeps a log of every review, the numbers are from there, as of December 24, 2026.)</p>
+<p><img alt="88 squares, one for each review. 62 are red: the first check found a serious mistake. 26 are gray: it found only small ones" loading="lazy" decoding="async" width="520" height="225" src="/_astro/plans.Di44Dt8D_1C4p1U.svg"></p>
+<p>For a small plan, about 15 lines, you don’t need it: just ask Claude to check it. Below I show how it does on big plans, what it costs and how to try it.</p>
+<h2 id="a-real-example">A real example</h2>
+<p>Here’s one plan from my work. People send documents through a website or through the iPhone and Android apps. The system looks for anything dangerous in a file and rejects the suspicious ones. Sometimes it rejected normal ones too. So it was decided to add a setting for PDF files: accept the file in any case, and just write down what the check found.</p>
+<p>Claude wrote in the plan that the apps don’t look at the result of the check. The skill looked into their code, and it turned out to be the opposite: if a file is rejected, the app simply doesn’t let you press Submit. So the new setting would work on the website, but you still couldn’t send such a file from a phone.</p>
+<p><img alt="What the plan expected: the check rejects the file, the user presses Submit, the server accepts it anyway. What the app really does: the check rejects the file, the app blocks Submit, the file cannot be sent" loading="lazy" decoding="async" width="520" height="299" src="/_astro/phone.CBEreIIe_Z1kh40I.svg"></p>
+<h2 id="how-it-works">How it works</h2>
+<p>The skill works as an orchestrator. The Claude you run it in gives work to agents, collects their answers and fixes the plan. The agents are separate Claudes, each with its own task. This is one round:</p>
+<p><img alt="One round. Four agents look for mistakes. If they find nothing, the plan is ready. If they find something, the orchestrator checks it and fixes the plan, and the fifth agent checks the fixes. Then the next round starts with the fixed plan. If there is no progress, the skill asks you what to do" loading="lazy" decoding="async" width="520" height="378" src="/_astro/round.ElqOy42N_G5Duk.svg"></p>
+<p>First it starts four agents at once. They all read the same plan, they don’t see each other’s answers, and each of them looks for its own kind of mistake:</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>What it checks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bureaucrat</td>
+<td>Do the files and functions from the plan really exist?</td>
+</tr>
+<tr>
+<td>Lawyer</td>
+<td>Do two parts of the plan contradict each other?</td>
+</tr>
+<tr>
+<td>Debugger</td>
+<td>Does the plan really solve the problem it was written for?</td>
+</tr>
+<tr>
+<td>On-call</td>
+<td>What will break after the release?</td>
+</tr>
+</tbody>
+</table>
+<p>Agents can be wrong too, so the orchestrator checks every finding against the plan and the code. If a mistake is real, the orchestrator fixes it directly in the plan file. Then it starts the fifth agent, which checks the fixes, and everything begins again with the fixed plan.</p>
+<p>It ends when a round finds nothing. That’s where the name comes from: the mistakes should converge to zero. And if the number stops going down, the orchestrator stops and asks you what to do next.</p>
+<h2 id="why-not-just-ask-claude-to-check-the-plan">Why not just ask Claude to check the plan?</h2>
+<p>If the plan is small, do exactly that. I tried it on a tiny plan <a href="https://github.com/cppmyjob/converging-review#a-real-review">from the README</a>, 15 lines about how to repair a file upload form. A plain request, “check this plan against the code”, cost 8 cents. The skill cost $2 to $3 and found no more than the plain request did. There’s no point in calling four agents for a plan like this.</p>
+<p>The bigger the plan, the more a plain request misses. I took two real plans from my work and checked each of them in two ways: with a plain request and with one round of the skill. I ran every check two or three times.</p>
+<p>Then I put everything that was found into one list, and two separate Claudes threw out what was false. They didn’t know who had found what, so they couldn’t play favorites. That left 7 real problems in the first plan and 17 in the second. And this is how many of them each method finds in one go:</p>
+<table>
+<thead>
+<tr>
+<th>Plan</th>
+<th>Plain request</th>
+<th>One round of the skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>473 lines, 7 problems</td>
+<td>5 or 6, $3</td>
+<td>5 to 7, $7 to $10</td>
+</tr>
+<tr>
+<td>875 lines, 17 problems</td>
+<td>9 to 11, $6</td>
+<td>14 or 15, $14</td>
+</tr>
+</tbody>
+</table>
+<p>This isn’t a benchmark, of course: there were only two plans, and I haven’t compared anything between 15 and 473 lines. The numbers in the table are for Claude Opus 5.6 at <code>xhigh</code> effort. At <code>medium</code> the difference was smaller.</p>
+<p>If you just ask twice, you get 12 or 13 problems on the second plan, almost as many as the skill finds. But a list is only half the job. You still have to fix the plan, and it’s easy to make a mistake there too. I looked at four of my reviews from December: the orchestrator made 72 fixes, and the fifth agent sent back 18 of them, one in four. After a plain request those bad fixes would have stayed in the plan.</p>
+<p>You can also tell Claude to check and fix until there are no mistakes left. That’s what I started with, and there was no end to it. So the skill does it differently. The plan is read by agents that didn’t write it, somebody else checks every fix, and an ordinary script decides if the plan is ready: it counts what the last round found. Claude can’t just announce that everything is done.</p>
+<h2 id="why-one-round-isnt-enough">Why one round isn’t enough</h2>
+<p>Back to the PDF plan. After the first round Claude fixed it: if the file was a PDF, the server now had to tell the app that everything was fine. The second and third rounds found only small things and had a few questions for me. The fourth and fifth found small things again (a missing test here, an inexact rule there), this time without questions, and both times the skill said “ready”: the way it was set up then, small things didn’t count. Claude wrote that one more round was only a formality. I asked for it anyway.</p>
+<p>And each of the next three rounds found a serious mistake, all on the same screen of the Android app:</p>
+<table>
+<thead>
+<tr>
+<th>Round</th>
+<th>What the plan said</th>
+<th>Why it wouldn’t work</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>The server recognizes a PDF by the <code>.pdf</code> extension</td>
+<td>The file from the app has no extension: its name ends with <code>pdf</code> without a dot</td>
+</tr>
+<tr>
+<td>7</td>
+<td>And also by the type <code>application/pdf</code></td>
+<td>The app sends <code>*/pdf</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>The server moves a saved file to another folder right away</td>
+<td>Sometimes the app saves the file first and asks for the result of the check later, and by then the file isn’t in the old place</td>
+</tr>
+</tbody>
+</table>
+<p>Any one of them would be enough for a person to get stuck on this screen. And the tests wouldn’t help: the test in the plan had the same <code>application/pdf</code> in it, so it would pass.</p>
+<p><img alt="How many things each of the nine rounds found: 15, 8, 9, 8, 5, 6, 5, 5, 2. In rounds 1, 6, 7 and 8 one of them was serious. The skill said “ready” after rounds 4, 5 and 9" loading="lazy" decoding="async" width="520" height="246" src="/_astro/ready.NG7e7XuI_Z2a0bx0.svg"></p>
+<p>The Debugger found all three: it goes through the user’s steps one by one. Claude made the first two mistakes itself when it was fixing the plan. And the third was there from the very beginning, but nobody noticed it for seven rounds.</p>
+<p>After that I changed two things in the skill:</p>
+<ul>
+<li>I added the fifth agent, which checks the fixes. The first version, which I <a href="https://www.reddit.com/r/ClaudeCode/comments/1umhevs/plan_review_before_implementation_four/">described on Reddit</a>, had only four.</li>
+<li>“Ready” now means that a round found nothing at all, not even small things. And if the number doesn’t go down for three rounds, the skill stops and asks me.</li>
+</ul>
+<h2 id="what-it-saves">What it saves</h2>
+<p>The time you’d spend looking for bugs in finished code. Without the review Claude would have made the same mistakes, only in the code. Everything is written, the tests are green, it’s released. Somebody sends a file from a phone, and it doesn’t work. Claude fixes it: now the server recognizes a PDF by the extension. But there’s no extension, and it still doesn’t work. Now by the type, but the type is different, and again it doesn’t work. And every time somebody has to run into the bug, find out where it comes from, fix it, test it and release it again.</p>
+<p>With the review these mistakes never got into the code: each of them was fixed in the plan, in a few lines. A week later Claude wrote the code from this plan. In the test the server got exactly what the app sends, and all three cases worked the first time.</p>
+<h2 id="what-it-costs">What it costs</h2>
+<p>The whole review of the 473-line plan, with all rounds and fixes, costs $25 at <code>medium</code> effort and $40 at <code>xhigh</code>: the first one found 6 of the 7 problems, the second all 7. For 875 lines, by my estimate, it would be about $80. These are all API prices, when you pay for every request. If you have a subscription, you don’t pay extra, but the review eats into your limits.</p>
+<p>One round takes from 5 to 40 minutes, the whole review from 20 minutes to three hours. Claude works on its own during this time, and asks you about things that neither the plan nor the code answers.</p>
+<p>For me it’s worth it: I’d rather wait for a few more rounds than look for bugs in finished code. How many hours it saves and how much of my limit it takes, I haven’t measured.</p>
+<h2 id="what-it-doesnt-promise">What it doesn’t promise</h2>
+<p><strong>Almost everything it finds is small.</strong> In the PDF plan nine rounds found about 60 things, and only four of them were serious mistakes. But the skill rarely makes things up: in the same four December reviews the orchestrator threw out only one of 86 findings. (There were fewer fixes, 72, because the agents often report the same thing.)</p>
+<p><strong>The skill itself decides what’s serious.</strong> In 62 reviews the first check found something serious, but I have detailed notes for only three of them. In those, everything serious from the first round turned out to be real. I haven’t rechecked the others.</p>
+<p><strong>It doesn’t always get to zero.</strong> Since I added the fifth agent, I’ve run 18 reviews. In 17 of them the last round found less than the first, but only 8 got to a clean round. Some went in circles: the skill asked me what to do, and I stopped the review.</p>
+<p><strong>A clean round doesn’t mean that the plan is perfect.</strong> Before I measured anything, I had checked the same 875-line plan for work. The fifth round was already clean, but only 10 of the 17 problems had been found. Later I also made the agents stricter, and now they find 14 or 15 right away, in the first round.</p>
+<h2 id="how-to-try-it">How to try it</h2>
+<ol>
+<li>Install the skill. You need <a href="https://code.claude.com/docs">Claude Code</a> and five commands from the <a href="https://github.com/cppmyjob/converging-review#quick-start">README</a>.</li>
+<li>Ask Claude to make a plan for some big task.</li>
+<li>When the plan is ready, type <code>/converging-review</code> and the path to it, for example <code>/converging-review docs/plan.md</code>. (In plan mode press <code>Esc</code> first, you don’t need the path there.)</li>
+</ol>
+<p>By default the skill runs one round, shows what it found and asks you what to do next: fix everything and go on to the end, fix only this, or change nothing. It makes the fixes directly in the plan files. And if you want the whole review at once, type <code>/converging-review docs/plan.md until convergence</code>.</p>
+<p>As for effort (that’s how thoroughly Claude thinks), try starting with <code>medium</code>, see what you get, and then raise it with <code>/effort</code>. The higher it is, the more the skill usually finds, but the faster your limits run out.</p>
+<p>And if you don’t want to install anything, take <a href="https://github.com/cppmyjob/converging-review/blob/main/converging-review.md">one Markdown file</a> and ask Claude to check the plan with it.</p>
+<h2 id="whats-next">What’s next</h2>
+<p>Now I almost always check a plan with this skill before I start on the code. In my opinion, this is what lets me write code with as few mistakes as possible, although I don’t actually look at that code. Of course, it doesn’t solve all the problems of programming: after the plan there’s still the code review, which agents do too, and the tests. I’m planning a series of articles about how I think code should be written with agents, when you don’t write it by hand.</p>
+</div><footer class="text"><p>Found a mistake? <a href="https://github.com/cppmyjob/nomagic.dev/issues">Tell me on GitHub</a>.</p></footer></article></main><footer class="row bottom"><p class="text">Written by cppmyjob. The <a href="https://github.com/cppmyjob/nomagic.dev">source of this site</a> is on GitHub.</p></footer></div></body></html>

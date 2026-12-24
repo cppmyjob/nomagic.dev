@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="299" viewBox="0 0 400 230" role="img">
+<title>What the plan expected and what the app really does</title>
+<style>
+  text { font: 14px system-ui, "Segoe UI", sans-serif; fill: #18211c; }
+  .card { fill: #f8fbf8; stroke: #c9d9cd; }
+  .b { font-weight: 700; font-size: 15px; }
+  .m { fill: #53615a; }
+  .c { text-anchor: middle; }
+  .box, .arrow { stroke: #53615a; fill: none; }
+  .small { fill: #aebdb3; }
+  .bad { fill: #c0272d; }
+  .onbad { fill: #fff; }
+  .badline { stroke: #c0272d; fill: none; stroke-width: 2; }
+  .tick { stroke: #18211c; fill: none; stroke-width: 2; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e1e8e2; }
+    .card { fill: #121915; stroke: #2e3c34; }
+    .m { fill: #9aaa9f; }
+    .box, .arrow { stroke: #9aaa9f; }
+    .small { fill: #4a5b51; }
+    .bad { fill: #c2433d; }
+    .onbad { fill: #fff; }
+    .badline { stroke: #e5605a; }
+    .tick { stroke: #e1e8e2; }
+  }
+</style>
+<rect x="0.5" y="0.5" width="399" height="229" class="card"/>
+<text x="14" y="28" class="b">What the plan expected</text>
+<rect x="15" y="40" width="106" height="64" class="box"/>
+<text x="68" y="60" class="c">The check</text>
+<text x="68" y="77" class="c">rejects</text>
+<text x="68" y="94" class="c">the file</text>
+<rect x="147" y="40" width="106" height="64" class="box"/>
+<text x="200" y="60" class="c">The user</text>
+<text x="200" y="77" class="c">presses</text>
+<text x="200" y="94" class="c">Submit</text>
+<path d="M124 72H144m-5 -4l5 4l-5 4" class="arrow"/>
+<rect x="279" y="40" width="106" height="64" class="box"/>
+<text x="332" y="60" class="c">The server</text>
+<text x="332" y="77" class="c">accepts it</text>
+<text x="332" y="94" class="c">anyway</text>
+<path d="M256 72H276m-5 -4l5 4l-5 4" class="arrow"/>
+<text x="14" y="140" class="b">What the app really does</text>
+<rect x="15" y="152" width="106" height="64" class="box"/>
+<text x="68" y="172" class="c">The check</text>
+<text x="68" y="189" class="c">rejects</text>
+<text x="68" y="206" class="c">the file</text>
+<rect x="147" y="152" width="106" height="64" class="badline"/>
+<text x="200" y="172" class="c">The app</text>
+<text x="200" y="189" class="c">blocks</text>
+<text x="200" y="206" class="c">Submit</text>
+<path d="M124 184H144m-5 -4l5 4l-5 4" class="badline"/>
+<rect x="279" y="152" width="106" height="64" class="badline"/>
+<text x="332" y="172" class="c">The file</text>
+<text x="332" y="189" class="c">cannot</text>
+<text x="332" y="206" class="c">be sent</text>
+<path d="M256 184H276m-5 -4l5 4l-5 4" class="badline"/>
+</svg>
