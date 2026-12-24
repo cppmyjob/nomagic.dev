@@ -22,7 +22,7 @@ const articles = readdirSync(join(root, 'src/content/posts'), { withFileTypes: t
   .map((entry) => entry.name)
   .sort();
 
-const decode = (text) => text.replaceAll('&#38;', '&').replaceAll('&amp;', '&');
+const decode = (text) => text.replaceAll('&quot;', '"').replaceAll('&#38;', '&').replaceAll('&amp;', '&');
 const matches = (text, pattern) => [...text.matchAll(pattern)].map((match) => decode(match[1]));
 
 /** Every address a page mentions: links, pictures, scripts, styles and the picture for social networks. */
@@ -101,7 +101,15 @@ test('every article has comments, and they link back to its own address', () => 
   }
 });
 
-test('a page loads nothing from other sites, except the comments', () => {
+test('every page counts a visit once', () => {
+  for (const { file, html } of pages) {
+    const counters = matches(html, /<script\s[^>]*src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js"[^>]*data-cf-beacon="([^"]*)"/g);
+    assert.equal(counters.length, 1, file);
+    assert.match(JSON.parse(counters[0]).token, /^[0-9a-f]{32}$/, file);
+  }
+});
+
+test('a page loads nothing from other sites, except the comments and the visit counter', () => {
   for (const { file, html } of pages) {
     const loaded = [
       ...matches(html, /<(?:script|img|iframe|source)\s[^>]*?src="([^"]*)"/g),
@@ -110,7 +118,7 @@ test('a page loads nothing from other sites, except the comments', () => {
     ];
     for (const address of loaded) {
       const { origin } = new URL(address, SITE);
-      assert.ok([SITE, 'https://giscus.app'].includes(origin), `${file}: ${address}`);
+      assert.ok([SITE, 'https://giscus.app', 'https://static.cloudflareinsights.com'].includes(origin), `${file}: ${address}`);
     }
   }
 });

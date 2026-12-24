@@ -16,3 +16,6 @@ export const GISCUS = {
   category: 'Announcements',
   categoryId: 'DIC_kwDOWgHWPM4DOSm4',
 };
+
+// Cloudflare Web Analytics counts the visits. The token is not a secret, every page has it.
+export const COUNTER_TOKEN = '0c586aba5f6c42bea0c68fa26c0f162c';

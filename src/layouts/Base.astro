@@ -1,7 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import Logo from '../assets/logo.svg';
-import { SITE } from '../site';
+import { COUNTER_TOKEN, SITE } from '../site';
 import '../styles/global.css';
 
 interface Props {
@@ -63,5 +63,16 @@ const address = new URL(Astro.url.pathname, Astro.site);
         </p>
       </footer>
     </div>
+    {/* Only in a build: work on the site is not a visit. */}
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: COUNTER_TOKEN })}
+        />
+      )
+    }
   </body>
 </html>
