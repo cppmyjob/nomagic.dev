@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import { formatDate, getPosts, postPath } from '../posts';
+import { SITE } from '../site';
+
+const posts = await getPosts();
+---
+
+<Base>
+  <section class="row intro">
+    <div class="text">
+      <h1 class="motto">{SITE.tagline}</h1>
+      <p>{SITE.description}</p>
+    </div>
+  </section>
+  <section aria-labelledby="articles">
+    <h2 id="articles" class="unseen">Articles</h2>
+    {
+      posts.length === 0 && (
+        <div class="row item">
+          <p class="text">The first article is being written. The <a href="/rss.xml">feed</a> will tell you when it is out.</p>
+        </div>
+      )
+    }
+    {
+      posts.map(({ entry, date, draft }) => (
+        <article class="row item">
+          <p class="margin">
+            {draft ? <span class="draft">Draft</span> : <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>}
+          </p>
+          <div class="text">
+            <h3><a href={postPath(entry.id)}>{entry.data.title}</a></h3>
+            <p>{entry.data.description}</p>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+</Base>

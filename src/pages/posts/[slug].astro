@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import Comments from '../../components/Comments.astro';
+import Base from '../../layouts/Base.astro';
+import { formatDate, getPosts, type Post } from '../../posts';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.entry.id }, props: post }));
+}
+
+type Props = Post;
+
+const { entry, date, draft } = Astro.props;
+const { title, description, testedWith, updated } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter((heading) => heading.depth === 2);
+const day = (value: Date) => value.toISOString().slice(0, 10);
+
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: day(date),
+  dateModified: day(updated ?? date),
+  author: { '@type': 'Person', name: SITE.author, url: SITE.github },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+};
+---
+
+<Base title={title} description={description} type="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(about).replaceAll('<', '\\u003c')} />
+  <article class="row post">
+    <header class="text">
+      <h1>{title}</h1>
+      <p class="lead">{description}</p>
+    </header>
+    <aside class="margin">
+      <dl>
+        {draft && <><dt>Status</dt><dd class="draft">Draft, only on your computer</dd></>}
+        {!draft && <><dt>Published</dt><dd><time datetime={day(date)}>{formatDate(date)}</time></dd></>}
+        {updated && <><dt>Updated</dt><dd><time datetime={day(updated)}>{formatDate(updated)}</time></dd></>}
+        {testedWith && <><dt>Tested with</dt><dd>{testedWith}</dd></>}
+      </dl>
+      {
+        sections.length > 2 && (
+          <nav aria-label="In this article">
+            <ol>
+              {sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}
+            </ol>
+          </nav>
+        )
+      }
+    </aside>
+    <div class="text prose">
+      <Content />
+    </div>
+    <footer class="text">
+      <p>Found a mistake? <a href={`${SITE.repository}/issues`}>Tell me on GitHub</a>.</p>
+      <Comments />
+    </footer>
+  </article>
+</Base>

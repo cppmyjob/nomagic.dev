@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+
+<Base title="About" description="Who writes nomagic.dev, what it is about and what “no magic” means here.">
+  <article class="row post">
+    <header class="text"><h1>About</h1></header>
+    <div class="text prose">
+      <p>
+        I am {SITE.author}, a programmer. I build tools for working with AI coding agents, mostly Claude Code, and write
+        here about programming with AI.
+      </p>
+      <h2>Why “no magic”</h2>
+      <p>
+        Everything in programming can be explained. If something looks like magic, it is not: look closer, and you will
+        see how it works.
+      </p>
+      <h2>What I have built</h2>
+      <ul>
+        <li>
+          <a href="https://github.com/cppmyjob/converging-review">converging-review</a>: a Claude Code skill that picks
+          your plan apart before you build it.
+        </li>
+        <li>
+          <a href="https://github.com/cppmyjob/claude-mods">claude-mods</a>: a status line and a receipt that show what
+          Claude Code costs you.
+        </li>
+      </ul>
+      <h2>Write to me</h2>
+      <p>
+        Open an <a href={`${SITE.repository}/issues`}>issue on GitHub</a>. Corrections are welcome.
+      </p>
+      <p>nomagic.dev is a personal blog. It has nothing to do with Nomagic, the robotics company.</p>
+    </div>
+  </article>
+</Base>

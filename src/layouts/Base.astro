@@ -1,0 +1,67 @@
+---
+import { Font } from 'astro:assets';
+import Logo from '../assets/logo.svg';
+import { SITE } from '../site';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+  /** Keep the page out of search engines. */
+  hidden?: boolean;
+}
+
+const { title, description = SITE.description, type = 'website', hidden = false } = Astro.props;
+const heading = title ?? `${SITE.title}: ${SITE.tagline}`;
+const address = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} | ${SITE.title}` : heading}</title>
+    <meta name="description" content={description} />
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={heading} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.title}. ${SITE.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-code" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sheet">
+      <header class="row top">
+        <a class="margin" href="/" tabindex="-1" aria-hidden="true"><Logo class="logo" width={48} height={48} /></a>
+        <div class="text">
+          <a class="name" href="/">{SITE.title}</a>
+          <nav aria-label="Main">
+            <a href="/about/">About</a>
+            <a href="/rss.xml">RSS</a>
+            <a href={SITE.github}>GitHub</a>
+          </nav>
+        </div>
+      </header>
+      <main id="main"><slot /></main>
+      <footer class="row bottom">
+        <p class="text">
+          Written by {SITE.author}. The <a href={SITE.repository}>source of this site</a> is on GitHub.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

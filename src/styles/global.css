@@ -1,0 +1,405 @@
+/* An engineer's pad by day, a blackboard by night: a ruled margin on the left
+   for dates and notes, blue pen for links, red pen for corrections. */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f8fbf8, #121915);
+  --ink: light-dark(#18211c, #e1e8e2);
+  --muted: light-dark(#53615a, #9aaa9f);
+  --line: light-dark(#c9d9cd, #2e3c34);
+  --margin-line: light-dark(#e2a9a6, #6d403f);
+  --tint: light-dark(#edf4ee, #1a241e);
+  --pen: light-dark(#1a4bb5, #9cbcff);
+  --ballpoint: light-dark(#24439c, #b9ccff);
+  --red: light-dark(#c0272d, #ff8078);
+  --column: 13rem;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.125rem/1.6 var(--font-text);
+}
+
+a {
+  color: var(--pen);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--pen);
+  outline-offset: 3px;
+}
+
+/* The sheet: every row has a margin cell and a text cell, one line runs between them. */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  max-width: 62rem;
+  min-height: 100dvh;
+  margin-inline: auto;
+  background: linear-gradient(var(--margin-line), var(--margin-line)) var(--column) 0 / 1px 100% no-repeat;
+}
+main {
+  flex: 1;
+}
+.row {
+  display: grid;
+  grid-template-columns: var(--column) minmax(0, 1fr);
+}
+.row > .margin {
+  grid-column: 1;
+  padding-inline: 1.25rem 1.5rem;
+}
+.row > .text {
+  grid-column: 2;
+  max-width: 47rem;
+  padding-inline: 2.5rem 1.25rem;
+}
+
+.top {
+  border-bottom: 1px solid var(--line);
+}
+.top > .margin {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  color: inherit;
+}
+.top > .text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.1rem 1rem;
+}
+.top nav {
+  display: flex;
+  gap: 1.5rem;
+}
+.top nav a,
+.name {
+  color: inherit;
+  text-decoration: none;
+}
+.top nav a:hover,
+.name:hover {
+  text-decoration: underline;
+}
+.name {
+  font-weight: 800;
+}
+.logo {
+  display: block;
+}
+.logo .pencil {
+  fill: currentColor;
+}
+.logo .red-pen {
+  fill: var(--red);
+}
+
+.bottom {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1rem;
+}
+.bottom > .text {
+  margin: 0;
+  padding-block: 1.5rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(1.9rem, 1.35rem + 2.4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+.lead {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Front page */
+
+.intro > .text {
+  padding-block: 2.25rem 2.5rem;
+}
+/* The motto is written by hand: the words are the text of the page, the drawing is cut out of the ink. */
+.motto {
+  width: min(100%, 33rem);
+  aspect-ratio: 10726 / 1363;
+  overflow: hidden;
+  background: var(--ballpoint);
+  mask: url('../assets/motto.svg') 0 0 / 100% 100% no-repeat;
+  color: transparent;
+  font-size: 1rem;
+}
+@media (forced-colors: active) {
+  .motto {
+    width: auto;
+    aspect-ratio: auto;
+    mask: none;
+    color: CanvasText;
+    font-size: 1.9rem;
+  }
+}
+.intro p {
+  margin: 1.1rem 0 0;
+}
+.item {
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--line);
+}
+.item > .margin {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+  text-align: right;
+}
+.item h3 {
+  margin: 0;
+  font-size: 1.375rem;
+}
+.item h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.item h3 a:hover {
+  color: var(--pen);
+  text-decoration: underline;
+}
+.item .text p {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+p.text {
+  margin: 0;
+}
+
+/* Article */
+
+.post > header {
+  padding-block: 3.25rem 1.75rem;
+}
+.post > .margin {
+  grid-row: 1 / span 3;
+  padding-block: 3.5rem 2rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.post dl {
+  margin: 0;
+}
+.post dt {
+  color: var(--muted);
+}
+.post dd {
+  margin: 0 0 0.9rem;
+}
+.post .margin nav {
+  position: sticky;
+  top: 1.5rem;
+  padding-top: 1.25rem;
+}
+.post .margin ol {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.post .margin ol a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.post .margin ol a:hover {
+  color: var(--pen);
+  text-decoration: underline;
+}
+.post > footer {
+  padding-block: 1rem 3rem;
+}
+.draft {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose p,
+.prose ul,
+.prose ol,
+.prose table,
+.prose pre,
+.prose blockquote {
+  margin-block: 0 1.25em;
+}
+.prose h2,
+.comments h2 {
+  margin-block: 2.25em 0.6em;
+  font-size: 1.5rem;
+}
+.prose h3 {
+  margin-block: 1.75em 0.5em;
+  font-size: 1.2rem;
+}
+.prose ul,
+.prose ol {
+  padding-inline-start: 1.3em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1.1em;
+  border-inline-start: 3px solid var(--red);
+}
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.prose th,
+.prose td {
+  padding: 0.55em 1em 0.5em 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.prose th {
+  border-bottom: 3px double var(--muted);
+  line-height: 1.3;
+}
+.prose hr {
+  margin-block: 2.5em;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+code,
+pre {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+}
+code {
+  padding: 0.1em 0.3em;
+  background: var(--tint);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+pre.astro-code {
+  overflow-x: auto;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  background-color: var(--tint) !important;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+pre code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+  overflow-wrap: normal;
+}
+
+/* Seen by screen readers, or once it has the focus */
+
+.unseen,
+.skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: absolute;
+  z-index: 1;
+  padding: 0.75rem 1.25rem;
+  background: var(--paper);
+}
+
+/* Narrow screens: no margin, its notes stand above the text */
+
+@media (max-width: 58rem) {
+  .sheet {
+    background: none;
+  }
+  .row {
+    display: block;
+    padding-inline: 1.25rem;
+  }
+  .row > .margin,
+  .row > .text {
+    padding-inline: 0;
+  }
+  .top {
+    display: flex;
+    gap: 0.7rem;
+  }
+  .top > .text {
+    flex: 1;
+  }
+  .intro > .text {
+    padding-block: 1.75rem 2rem;
+  }
+  .item > .margin {
+    margin-bottom: 0.2rem;
+    font-size: 1rem;
+    text-align: start;
+  }
+  .post > header {
+    padding-block: 2.25rem 1.25rem;
+  }
+  .post > .margin {
+    margin-bottom: 1.75rem;
+    padding-block: 0.9rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .post dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 1rem;
+  }
+  .post dd {
+    margin: 0;
+  }
+  .post .margin nav {
+    display: none;
+  }
+}
