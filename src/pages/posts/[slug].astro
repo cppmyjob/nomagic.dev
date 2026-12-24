@@ -17,6 +17,7 @@ const { title, description, testedWith, updated } = entry.data;
 const { Content, headings } = await render(entry);
 const sections = headings.filter((heading) => heading.depth === 2);
 const day = (value: Date) => value.toISOString().slice(0, 10);
+const address = new URL(Astro.url.pathname, Astro.site).href;
 
 const about = {
   '@context': 'https://schema.org',
@@ -26,12 +27,14 @@ const about = {
   datePublished: day(date),
   dateModified: day(updated ?? date),
   author: { '@type': 'Person', name: SITE.author, url: SITE.github },
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  mainEntityOfPage: address,
 };
 ---
 
 <Base title={title} description={description} type="article">
   <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(about).replaceAll('<', '\\u003c')} />
+  {/* Without it the discussion links to wherever the first comment was written, be it localhost. */}
+  <meta slot="head" name="giscus:backlink" content={address} />
   <article class="row post">
     <header class="text">
       <h1>{title}</h1>

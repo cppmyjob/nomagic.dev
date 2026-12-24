@@ -12,7 +12,7 @@ export const SITE = {
 // https://giscus.app. While they are empty, articles are shown without comments.
 export const GISCUS = {
   repo: 'cppmyjob/nomagic.dev',
-  repoId: '',
-  category: 'Comments',
-  categoryId: '',
+  repoId: 'R_kgDOWgHWPA',
+  category: 'Announcements',
+  categoryId: 'DIC_kwDOWgHWPM4DOSm4',
 };

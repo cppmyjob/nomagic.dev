@@ -87,6 +87,20 @@ test('the feed and the sitemap list every article', () => {
   for (const address of [`${SITE}/`, `${SITE}/about/`, ...expected]) assert.ok(sitemap.includes(address), address);
 });
 
+test('every article has comments, and they link back to its own address', () => {
+  for (const { file, address, html } of pages) {
+    const comments = html.match(/<script\s[^>]*src="https:\/\/giscus\.app\/client\.js"[^>]*>/)?.[0];
+    if (!file.startsWith('posts/')) {
+      assert.equal(comments, undefined, file);
+      continue;
+    }
+    assert.match(comments, /\sdata-repo="cppmyjob\/nomagic\.dev"/, file);
+    assert.match(comments, /\sdata-repo-id="[^"]+"/, file);
+    assert.match(comments, /\sdata-category-id="[^"]+"/, file);
+    assert.deepEqual(matches(html, /<meta name="giscus:backlink" content="([^"]*)"/g), [SITE + address], file);
+  }
+});
+
 test('a page loads nothing from other sites, except the comments', () => {
   for (const { file, html } of pages) {
     const loaded = [
