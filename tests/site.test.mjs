@@ -69,6 +69,13 @@ test('every picture has a description', () => {
   }
 });
 
+test('a wide picture always has a version for phones, and the other way round', () => {
+  for (const { file, html } of pages) {
+    const names = (kind) => matches(html, new RegExp(`<img\\s[^>]*?src="[^"]*?([\\w-]+)-${kind}\\.[^"]*"`, 'g')).sort();
+    assert.deepEqual(names('wide'), names('phone'), file);
+  }
+});
+
 test('the site has the articles of src/content/posts and no others', () => {
   const built = pages.filter((page) => page.file.startsWith('posts/')).map((page) => page.file.split('/')[1]);
   assert.deepEqual(built.sort(), articles);
@@ -85,6 +92,20 @@ test('the feed and the sitemap list every article', () => {
   assert.deepEqual(matches(read('rss.xml'), /<item>.*?<link>([^<]*)<\/link>/gs).sort(), expected);
   const sitemap = matches(read('sitemap-0.xml'), /<loc>([^<]*)<\/loc>/g);
   for (const address of [`${SITE}/`, `${SITE}/about/`, ...expected]) assert.ok(sitemap.includes(address), address);
+});
+
+test('the sitemap says when every article last changed', () => {
+  const sitemap = read('sitemap-0.xml');
+  for (const name of articles) {
+    const [, day] = read(`posts/${name}/index.html`).match(/"dateModified":"([^"]+)"/);
+    assert.ok(sitemap.includes(`/posts/${name}/</loc><lastmod>${day}T`), name);
+  }
+});
+
+test('search engines can check the IndexNow key: the file holds its own name', () => {
+  const keys = [...files].filter((file) => /^[0-9a-f]{32}\.txt$/.test(file));
+  assert.equal(keys.length, 1);
+  assert.equal(read(keys[0]).trim(), keys[0].slice(0, -4));
 });
 
 test('every article has comments, and they link back to its own address', () => {

@@ -278,6 +278,18 @@ p.text {
   max-width: 100%;
   height: auto;
 }
+/* A wide drawing has a second version for phones: name-wide.svg, then name-phone.svg. Only one of them is shown. */
+.prose img[src*='-phone.'] {
+  display: none;
+}
+@media (max-width: 37.5rem) {
+  .prose img[src*='-wide.'] {
+    display: none;
+  }
+  .prose img[src*='-phone.'] {
+    display: block;
+  }
+}
 .prose blockquote {
   margin-inline: 0;
   padding-inline-start: 1.1em;

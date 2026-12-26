@@ -4,9 +4,18 @@ import { formatDate, getPosts, postPath } from '../posts';
 import { SITE } from '../site';
 
 const posts = await getPosts();
+
+// Tells search engines what to call the site.
+const about = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.title,
+  url: new URL('/', Astro.site).href,
+};
 ---
 
 <Base>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(about)} />
   <section class="row intro">
     <div class="text">
       <h1 class="motto">{SITE.tagline}</h1>

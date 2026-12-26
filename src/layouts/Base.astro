@@ -25,7 +25,9 @@ const address = new URL(Astro.url.pathname, Astro.site);
     <title>{title ? `${title} | ${SITE.title}` : heading}</title>
     <meta name="description" content={description} />
     {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Google does not read SVG icons, so there is a PNG for it. Browsers take the SVG. */}
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:site_name" content={SITE.title} />

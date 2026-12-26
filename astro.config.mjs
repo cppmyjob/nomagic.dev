@@ -1,5 +1,5 @@
 // @ts-check
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -7,10 +7,23 @@ import { defineConfig, fontProviders } from 'astro/config';
 if (existsSync('.env')) process.loadEnvFile('.env');
 const drafts = process.env.DRAFTS ? [process.env.DRAFTS] : [];
 
+/** The day an article last changed: `updated`, or else `published`. Search engines look at it in the sitemap. */
+function lastChange(name) {
+  const [, head] = readFileSync(new URL(`./src/content/posts/${name}/index.md`, import.meta.url), 'utf8').split(/^---$/m);
+  return (head.match(/^updated: *(\S+)/m) ?? head.match(/^published: *(\S+)/m))?.[1];
+}
+
 export default defineConfig({
   site: 'https://nomagic.dev',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      serialize(item) {
+        const name = item.url.match(/\/posts\/([^/]+)\/$/)?.[1];
+        return name ? { ...item, lastmod: lastChange(name) } : item;
+      },
+    }),
+  ],
   devToolbar: { enabled: false },
   markdown: {
     shikiConfig: {
