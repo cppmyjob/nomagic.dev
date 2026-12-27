@@ -124,4 +124,4 @@ And if you don't want to install anything, take [one Markdown file](https://gith
 
 ## What's next
 
-Now I almost always check a plan with this skill before I start on the code. In my opinion, this is what lets me write code with as few mistakes as possible, although I don't actually look at that code. Of course, it doesn't solve all the problems of programming: after the plan there's still the code review, which agents do too, and the tests. I'm planning a series of articles about how I think code should be written with agents, when you don't write it by hand.
+Now I almost always check a plan with this skill before I start on the code. In my opinion, this is what lets me write code with as few mistakes as possible, although I don't actually look at that code. Of course, it doesn't solve all the problems of programming: after the plan there's still the code review, which agents do too, and the tests. I'm writing a series of articles about how I think code should be written with agents, when you don't write it by hand. The first two are out: [the whole workflow](/posts/agent-workflow/) and [what it changed, in numbers](/posts/did-ai-make-us-faster/).

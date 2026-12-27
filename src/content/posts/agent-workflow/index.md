@@ -38,7 +38,7 @@ While it's planning, the agent can search the code, search Jira or the internet,
 
 I always check complex plans, because very often there are serious problems in them that I didn't notice at first. In my experience, on real plans from work the first check has never come up empty. If a mistake is missed, the agent carries it into the code and into the tests, and you get green tests and a program that doesn't work. For a small task you can skip this stage.
 
-To check plans I use a skill that I made, converging-review, and I already have [a separate article about it](https://nomagic.dev/posts/converging-review/). The developer runs it, and it checks if the files and functions from the plan really exist, if the plan contradicts itself, if it'll solve the problem, and what will break after the release. How it works inside is better explained in that article. What we get in the end is basically a plan that's consistent and ready to implement, and the review doesn't find serious mistakes in it anymore.
+To check plans I use a skill that I made, converging-review, and I already have [a separate article about it](/posts/converging-review/). The developer runs it, and it checks if the files and functions from the plan really exist, if the plan contradicts itself, if it'll solve the problem, and what will break after the release. How it works inside is better explained in that article. What we get in the end is basically a plan that's consistent and ready to implement, and the review doesn't find serious mistakes in it anymore.
 
 There can be questions for the PM at this stage too. And if the developer asks, the lead reads the plan as well.
 
@@ -111,4 +111,4 @@ So that's the whole process. Of course, it's not a silver bullet, and it doesn't
 
 You can try OpenSpec and [converging-review](https://github.com/cppmyjob/converging-review) right now. I haven't published the other skills yet.
 
-The next article will be about numbers: what you can see in Jira over the years when AI agents came along. After that I'll tell some stories from real life, where this process helped and where it didn't.
+The next article is about numbers: [what AI agents and this process changed in my work, and what it costs](/posts/did-ai-make-us-faster/). After that I'll tell some stories from real life, where this process helped and where it didn't.

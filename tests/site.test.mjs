@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import sharp from 'sharp';
 
 const SITE = 'https://nomagic.dev';
 const root = join(import.meta.dirname, '..');
@@ -63,9 +64,32 @@ test('no address inside the site is broken', () => {
   assert.deepEqual(broken, []);
 });
 
+test('links to our own pages start with a slash, not with the address of the site', () => {
+  const full = pages.flatMap(({ file, html }) =>
+    matches(html, /<a\s(?:[^>]*\s)?href="([^"]*)"/g)
+      .filter((address) => /^(?:https?:)?\/\/nomagic\.dev(?:[/?#:]|$)/i.test(address))
+      .map((address) => `${file}: ${address}`),
+  );
+  assert.deepEqual(full, []);
+});
+
 test('every picture has a description', () => {
   for (const { file, html } of pages) {
     for (const [picture] of html.matchAll(/<img\s[^>]*>/g)) assert.match(picture, /\salt="[^"]+"/, `${file}: ${picture}`);
+  }
+});
+
+test('the picture for links is 1200x630, and an article with its own shows it to search engines too', async () => {
+  for (const { file, html } of pages) {
+    const [picture] = matches(html, /<meta property="og:image" content="([^"]*)"/g);
+    const { width, height } = await sharp(join(dist, new URL(picture).pathname)).metadata();
+    assert.deepEqual([width, height], [1200, 630], `${file}: ${picture}`);
+    for (const [name, size] of Object.entries({ width, height })) {
+      assert.deepEqual(matches(html, new RegExp(`<meta property="og:image:${name}" content="([^"]*)"`, 'g')), [String(size)], file);
+    }
+    assert.match(html, /<meta property="og:image:alt" content="[^"]{20,}"/, file);
+    const own = picture === `${SITE}/og.png` ? [] : [picture];
+    assert.deepEqual(matches(html, /"@type":"BlogPosting".*?"image":"([^"]*)"/g), own, file);
   }
 });
 
@@ -92,6 +116,18 @@ test('the feed and the sitemap list every article', () => {
   assert.deepEqual(matches(read('rss.xml'), /<item>.*?<link>([^<]*)<\/link>/gs).sort(), expected);
   const sitemap = matches(read('sitemap-0.xml'), /<loc>([^<]*)<\/loc>/g);
   for (const address of [`${SITE}/`, `${SITE}/about/`, ...expected]) assert.ok(sitemap.includes(address), address);
+});
+
+test('llms.txt lists every article with its title and description, and no others', () => {
+  const contents = read('llms.txt');
+  assert.match(contents, /^# nomagic\.dev\n\n> .{40,}\n/);
+  assert.deepEqual(matches(contents, /\(https:\/\/nomagic\.dev\/posts\/([^/)]+)\/\)/g).sort(), articles);
+  for (const name of articles) {
+    const html = read(`posts/${name}/index.html`);
+    const [title] = matches(html, /<meta property="og:title" content="([^"]*)"/g);
+    const [description] = matches(html, /<meta name="description" content="([^"]*)"/g);
+    assert.ok(contents.includes(`- [${title}](${SITE}/posts/${name}/): ${description}\n`), name);
+  }
 });
 
 test('the sitemap says when every article last changed', () => {

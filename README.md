@@ -9,7 +9,7 @@ You need Node.js 22.23 or newer.
 ```bash
 npm ci
 npm run dev    # the site at http://localhost:4321
-npm test       # builds the site, then checks links, addresses, the feed and the sitemap
+npm test       # builds the site, then checks links, addresses, the feed, the sitemap and llms.txt
 ```
 
 An article is a folder in `src/content/posts`. The folder name becomes the address, `index.md` holds the text, and the pictures lie next to it. The fields at the top of `index.md` are described in [`src/content.config.ts`](src/content.config.ts); a build stops if one is missing or misspelled.

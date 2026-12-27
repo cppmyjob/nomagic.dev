@@ -8,11 +8,19 @@ interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  /** The picture for social networks and search results. */
+  picture?: { src: string; width: number; height: number; alt: string };
   /** Keep the page out of search engines. */
   hidden?: boolean;
 }
 
-const { title, description = SITE.description, type = 'website', hidden = false } = Astro.props;
+const {
+  title,
+  description = SITE.description,
+  type = 'website',
+  picture = { src: '/og.png', width: 1200, height: 630, alt: `${SITE.title}. ${SITE.tagline}` },
+  hidden = false,
+} = Astro.props;
 const heading = title ?? `${SITE.title}: ${SITE.tagline}`;
 const address = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -30,15 +38,17 @@ const address = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {/* The contents of the site for AI agents. */}
+    <link rel="describedby" href="/llms.txt" />
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={heading} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={address} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${SITE.title}. ${SITE.tagline}`} />
+    <meta property="og:image" content={new URL(picture.src, Astro.site)} />
+    <meta property="og:image:width" content={picture.width} />
+    <meta property="og:image:height" content={picture.height} />
+    <meta property="og:image:alt" content={picture.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-text" preload={[{ style: 'normal' }]} />
     <Font cssVariable="--font-code" />
