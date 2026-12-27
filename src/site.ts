@@ -6,6 +6,7 @@ export const SITE = {
   author: 'cppmyjob',
   github: 'https://github.com/cppmyjob',
   repository: 'https://github.com/cppmyjob/nomagic.dev',
+  telegram: 'https://t.me/nomagic_dev',
 };
 
 // Giscus keeps the comments in the Discussions of this repository. The two ids come from
