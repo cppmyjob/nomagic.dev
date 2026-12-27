@@ -112,7 +112,7 @@ For me it's worth it: I'd rather wait for a few more rounds than look for bugs i
 
 ## How to try it
 
-1. Install the skill. You need [Claude Code](https://code.claude.com/docs) and five commands from the [README](https://github.com/cppmyjob/converging-review#quick-start).
+1. Install the skill. You need [Claude Code](https://code.claude.com/docs) and one command from the [README](https://github.com/cppmyjob/converging-review#quick-start).
 2. Ask Claude to make a plan for some big task.
 3. When the plan is ready, type `/converging-review` and the path to it, for example `/converging-review docs/plan.md`. (In plan mode press `Esc` first, you don't need the path there.)
 
