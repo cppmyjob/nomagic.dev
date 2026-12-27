@@ -2,6 +2,9 @@
 title: "My AI plan reviewer said “ready” twice. Then it found three more mistakes, all serious"
 description: "Why I check big plans before Claude writes the code, what this saves, what it costs, and how to try it on your own plan."
 testedWith: "Claude Code, April to December 2026"
+card:
+  src: ./card.png
+  alt: "What each of nine review rounds found: 15, 8, 9, 8, 5, 6, 5, 5, 2. In rounds 1, 6, 7 and 8 one of them was serious. The skill said “ready” after rounds 4, 5 and 9"
 published: 2026-12-24
 ---
 
