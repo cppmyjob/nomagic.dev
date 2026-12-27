@@ -1,0 +1,17 @@
+# nomagic.dev
+
+> A personal blog about programming with AI, mostly with Claude Code. Written by cppmyjob, a programmer who builds tools for working with AI coding agents.
+
+There is no magic in programming: everything can be explained. The blog has nothing to do with Nomagic, the robotics company.
+
+## Articles
+
+- [QA sent back one in three tasks my AI agents did. Now it’s 2 of 47](https://nomagic.dev/posts/did-ai-make-us-faster/): Does AI make developers faster? My numbers with Claude Code and OpenSpec: code, bugs, tasks sent back from QA, and the cost per task.
+- [My OpenSpec workflow with Claude Code: from Jira ticket to merged PR](https://nomagic.dev/posts/agent-workflow/): How I work with AI agents: a plan in OpenSpec, a plan review, code, code review, fixes and a browser test. Eight stages and a diagram of who does what.
+- [My AI plan reviewer said “ready” twice. Then it found three more mistakes, all serious](https://nomagic.dev/posts/converging-review/): Why I check big plans before Claude writes the code, what this saves, what it costs, and how to try it on your own plan.
+
+## More
+
+- [About](https://nomagic.dev/about/): who writes this blog and what “no magic” means here
+- [RSS](https://nomagic.dev/rss.xml): new articles as a feed
+- [GitHub](https://github.com/cppmyjob): the tools the articles are about
