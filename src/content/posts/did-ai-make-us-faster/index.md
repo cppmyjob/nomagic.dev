@@ -66,7 +66,7 @@ Not all of it. Jira shows that my tasks have almost stopped getting sent back, b
 |---|---|
 | Maybe it's the new model? | Maybe. Opus 5 came out about three weeks before the process, and in that time 3 of my 11 tasks were sent back. Opus 5.5 came out a month after I started the process, and by then I'd finished only seven tasks, one of which was sent back |
 | Maybe the tester just sends fewer tasks back? | Partly, yes: overall, other people's tasks get sent back less often too, but the drop isn't as sharp. Also, for almost every task the agent now tells the tester what to check, and sometimes what not to count as a bug |
-| Maybe the tasks got smaller? | Yes, a task now has only about half to two thirds as much code. But of the big ones, from five hundred lines up, only one out of fourteen was sent back |
+| Maybe the tasks got smaller? | It doesn't look like it: a typical task used to have 150 to 200 lines of new code, and now it has about 300. And of the big ones, from 500 lines up, only one out of fifteen was sent back |
 | Isn't it the agent that decides what's serious? | It is. That's why another agent read the serious ones again: of the 13 tasks where the browser test failed, 7 had something that was actually serious (those are the ones in the chart), and so did about two thirds of the plans that still have records. So instead of 27 tasks it would probably be about twenty |
 
 And the main thing: all of this is about one person and the same set of programs, so it may turn out differently for you.
