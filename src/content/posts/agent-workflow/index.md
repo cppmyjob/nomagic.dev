@@ -2,6 +2,9 @@
 title: "My OpenSpec workflow with Claude Code: from Jira ticket to merged PR"
 description: "How I work with AI agents: a plan in OpenSpec, a plan review, code, code review, fixes and a browser test. Eight stages and a diagram of who does what."
 testedWith: "Claude Code 2.1 and OpenSpec 2.2, December 2026"
+card:
+  src: ./card.png
+  alt: "The eight stages of one task: plan, plan review, code, code review, fixes, test, PR, archive. Other agents check the work at the plan review, the code review and the test. After the fixes the code goes back to review"
 published: 2026-12-26
 ---
 
