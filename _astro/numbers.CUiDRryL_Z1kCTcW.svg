@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="477" viewBox="0 0 400 367" role="img">
+<title>Where a person is needed and what’s counted</title>
+<style>
+  text { font: 14px system-ui, "Segoe UI", sans-serif; fill: #18211c; }
+  .card { fill: #f8fbf8; stroke: #c9d9cd; }
+  .b { font-weight: 700; font-size: 15px; }
+  .m { fill: #53615a; }
+  .axis { stroke: #53615a; fill: none; }
+  .line { stroke: #c9d9cd; fill: none; }
+  .small { fill: #aebdb3; }
+  .strong { fill: #18211c; }
+  .none { fill: none; stroke: #c0272d; stroke-width: 1.5; }
+  .badtext { fill: #c0272d; }
+  @media (prefers-color-scheme: dark) {
+    text { fill: #e1e8e2; }
+    .card { fill: #121915; stroke: #2e3c34; }
+    .m { fill: #9aaa9f; }
+    .axis { stroke: #9aaa9f; }
+    .line { stroke: #2e3c34; }
+    .small { fill: #4a5b51; }
+    .strong { fill: #e1e8e2; }
+    .none { stroke: #e5605a; }
+    .badtext { fill: #e5605a; }
+  }
+</style>
+<rect x="0.5" y="0.5" width="399" height="366" class="card"/>
+<text x="14" y="29" class="b">Where a person is needed and what’s counted</text>
+<text x="14" y="62" class="m">Stage</text>
+<text x="145" y="62" class="m">What a person does</text>
+<text x="312" y="62" class="m">Number</text>
+<path d="M14 71H386" class="axis"/>
+<text x="14" y="92">1. Plan</text>
+<text x="145" y="92" class="m">answers questions</text>
+<rect x="294" y="81" width="11" height="11" class="none"/>
+<text x="312" y="92" class="badtext">none</text>
+<text x="14" y="119">2. Plan review</text>
+<text x="145" y="119" class="m">answers questions</text>
+<rect x="294" y="108" width="11" height="11" class="strong"/>
+<text x="312" y="119">always</text>
+<text x="14" y="146">3. Code</text>
+<text x="145" y="146" class="m">starts it</text>
+<rect x="294" y="135" width="11" height="11" class="small"/>
+<text x="312" y="146">on request</text>
+<text x="14" y="173">4. Code review</text>
+<text x="145" y="173" class="m">starts it</text>
+<rect x="294" y="162" width="11" height="11" class="small"/>
+<text x="312" y="173">on request</text>
+<text x="14" y="200">5. Fixes</text>
+<text x="145" y="200" class="m">decides what to fix</text>
+<rect x="294" y="189" width="11" height="11" class="small"/>
+<text x="312" y="200">on request</text>
+<text x="14" y="227">6. Browser test</text>
+<text x="145" y="227" class="m">reads the report</text>
+<rect x="294" y="216" width="11" height="11" class="small"/>
+<text x="312" y="227">on request</text>
+<text x="14" y="254">7. Pull request</text>
+<text x="145" y="254" class="m">merges the code</text>
+<rect x="294" y="243" width="11" height="11" class="none"/>
+<text x="312" y="254" class="badtext">none</text>
+<text x="14" y="281">8. Archive</text>
+<text x="145" y="281" class="m">starts it</text>
+<rect x="294" y="270" width="11" height="11" class="none"/>
+<text x="312" y="281" class="badtext">none</text>
+<path d="M14 295H386" class="line"/>
+<text x="14" y="320">QA check</text>
+<text x="145" y="320" class="m">checks it</text>
+<rect x="294" y="309" width="11" height="11" class="small"/>
+<text x="312" y="320">on request</text>
+<text x="14" y="347">After release</text>
+<rect x="294" y="336" width="11" height="11" class="none"/>
+<text x="312" y="347" class="badtext">none</text>
+</svg>
