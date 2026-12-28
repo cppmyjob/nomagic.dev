@@ -34,7 +34,7 @@ There are two ways out. You can run only as many agents as you can handle and st
 
 I hardly read my code, at most I skim through it. The way I see it, reading code with your own eyes is already a thing of the past. But for me that only works because of three things.
 
-First, both the plan and the code are checked by other agents, ones that didn’t write them. Of my 35 tasks that went through all the checks, 23 had a serious mistake in the plan, six had one in the code, and in seven the browser test found one. (Whether it was serious or not was also decided by an agent.)
+First, both the plan and the code are checked by other agents, ones that didn’t write them. Of my 35 tasks that went through all the checks, 23 had a serious mistake in the plan, six had one in the code, and in seven the browser test found one. (Whether it was serious or not was also decided by an agent.) For the plans I use a skill I made, [converging-review](https://github.com/cppmyjob/converging-review). You can install it with one command.
 
 Second, after the agents there’s also a human QA who checks the program. Since I started working with this process, two of my forty-seven tasks have been sent back, and before that it was one in three. But QA still finds something in one task out of five.
 
@@ -75,7 +75,7 @@ Here are the same eight stages and what happens after them. The middle column sh
 
 So that I don’t have to jump between tabs, I’m now completely rebuilding my project [gripterm](https://github.com/cppmyjob/gripterm/tree/control-panel). The idea is to have all the agents in one window, to see which of them is waiting for an answer, and to control them right from there. It’s not a new idea, and some people have already gone down this road. But I want to build it myself, in a way that I think will be convenient both for my process and for other developers. It won’t make decisions for me, but at least I won’t have to look for the agent that has stopped. The new version isn’t ready yet, so it’s too early to use it.
 
-**Metrics.** They’d show how the process is going, and right now I can’t see that. Only the skill that checks plans shows its numbers without being asked, and now the review also notices when fixes go in circles. Everything else was counted by an agent because I asked, and usually just once. So I find out about a problem when I run into it myself, like I did with the fixes. I don’t have a ready-made solution for this yet. I think you could start with three numbers: how many new findings the fixes bring, how many tasks QA sends back, and how many mistakes are found after the release. I haven’t counted the last one at all yet, and without it you can’t tell if the checks themselves work well.
+**Metrics.** They’d show how the process is going, and right now I can’t see that. Only [the skill that checks plans](/posts/converging-review/) shows its numbers without being asked, and now the review also notices when fixes go in circles. Everything else was counted by an agent because I asked, and usually just once. So I find out about a problem when I run into it myself, like I did with the fixes. I don’t have a ready-made solution for this yet. I think you could start with three numbers: how many new findings the fixes bring, how many tasks QA sends back, and how many mistakes are found after the release. I haven’t counted the last one at all yet, and without it you can’t tell if the checks themselves work well.
 
 ## How to try it
 
