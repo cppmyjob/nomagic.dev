@@ -6,6 +6,7 @@ There is no magic in programming: everything can be explained. The blog has noth
 
 ## Articles
 
+- [I kept forgetting to switch from Fable back to Opus. Now the model is always on screen](https://nomagic.dev/posts/claude-code-status-line/): A small status line for Claude Code: which model is on, whether your limit will last until it resets, and how long the prompt cache has left. Three commands to install.
 - [AI agents made code cheaper, but not my attention: what’s left for programmers?](https://nomagic.dev/posts/what-is-left-for-programmers/): How AI coding agents are changing our work, what my Claude Code workflow already does, what it still lacks, and one thing worth counting in your own repository.
 - [QA sent back one in three tasks my AI agents did. Now it’s 2 of 47](https://nomagic.dev/posts/did-ai-make-us-faster/): Does AI make developers faster? My numbers with Claude Code and OpenSpec: code, bugs, tasks sent back from QA, and the cost per task.
 - [My OpenSpec workflow with Claude Code: from Jira ticket to merged PR](https://nomagic.dev/posts/agent-workflow/): How I work with AI agents: a plan in OpenSpec, a plan review, code, code review, fixes and a browser test. Eight stages and a diagram of who does what.
